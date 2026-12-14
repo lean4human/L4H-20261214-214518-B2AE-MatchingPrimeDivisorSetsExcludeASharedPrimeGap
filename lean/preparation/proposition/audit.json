@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "乘积含两个下标边界 j=1 与 j=k，既含首项 n+1，也含尾项 n+k。最小允许段长三时有三项。",
+      "clause": "product-support",
+      "conclusion": "对每个素数 p，属于 Lean 有限集合恰好等价于整除该段乘积，正是题面所定义的 S(n,k)。",
+      "definitions": "原刊式（10）的各因子为 n+j，Lean 对闭区间 Finset.Icc 1 k 求积，再用 Nat.primeFactors 取有限集合。",
+      "dependencies": "冻结文件第 1 行导入 Mathlib，第 4–5 行直接用自然数乘法、闭区间有限集合求积和 Nat.primeFactors。",
+      "hypotheses": "实际使用下两个段长均至少为三，且因子 n+j 均为正，故每个乘积都为正。",
+      "nonvacuity": "Tijdeman 第一段 19、20、21、22 的四项产生集合 {2,3,5,7,11,19}，可逐项分解核对定义。",
+      "quantifiers": "对每一个自然数偏移和每一个正段长，逐一取从一到该段长的所有整数下标。",
+      "scope_and_credit": "印刷第 29 页式（10）给出 Paul Erdős 使用的两项乘积，冻结稿第 7 行将其素因子集合记为 S。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "kᵢ=3 和 n₂=n₁+k₁ 均允许。后一等式下后段首项紧接前段尾项。同一间隔的严格左端点已蕴含两偏移皆正。",
+      "clause": "offset-length-separation",
+      "conclusion": "这些条件允许两种长度顺序及等长情形。由 3 ≤ k₁ 和 n₁+k₁ ≤ n₂ 已推出 n₁<n₂。",
+      "definitions": "n₁、n₂ 是式（10）中加在下标上的偏移，第 i 段首项为 nᵢ+1，末项为 nᵢ+kᵢ。",
+      "dependencies": "Lean 第 5 行的 n+i 确定偏移含义。这里用自然数序的传递性和加法验证两段严格先后。",
+      "hypotheses": "取两段长度的最小值至少为三等价于分别取 3 ≤ k₁ 与 3 ≤ k₂，再按原刊要求取 n₁+k₁ ≤ n₂。",
+      "nonvacuity": "原刊 Tijdeman 例取偏移 18、53，两个长度都为 4，满足两个长度下界以及不重叠条件。",
+      "quantifiers": "Lean 对 n₁、k₁、n₂、k₂ 四个自然数作全称量化，两处正性和两处长度下界各自独立。",
+      "scope_and_credit": "印刷第 29 页引入式（10）时写的是 min(k₁,k₂) ≥ 3。固定索引变体另设 k₂ ≤ k₁，此项学术背景引文保存于管理投影。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "素因子重复出现仍只贡献一个元素。正乘积允许直接使用 Nat.primeFactors 与素数整除关系对应。",
+      "clause": "equal-prime-support",
+      "conclusion": "源问中同一间隔推出素因子集合不同，与冻结目标所写的集合相同推出同一间隔不可能等价。",
+      "definitions": "有限集合相等逐个比较成员资格。每个素数整除第一段乘积，当且仅当它整除第二段乘积。",
+      "dependencies": "集合相等使用 Finset 的外延含义。该字段依赖第 4–5 行的 support 定义及每项因子的正性。",
+      "hypotheses": "两个乘积均按式（10）取值。Lean 第 8 行将其素因子集合相同作为推出间隔排除结论的条件。",
+      "nonvacuity": "原刊的两个四项乘积均有素因子集 {2,3,5,7,11,19}，其中 19 严格介于两个偏移 18 和 53 之间。",
+      "quantifiers": "全称量化覆盖所有满足长度和先后位置条件的两段，只有素因子有限集相等时才要求排除共有间隔。",
+      "scope_and_credit": "原文第 29 页式（10）后段落用 Tijdeman 的例子说明相同素因子可以出现，并在末句询问同一间隔可否出现。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "任一偏移等于素数端点时均不构成共同开间隔。只需两个偏移在间隔内，目标没有额外写入乘积末项上界。",
+      "clause": "strict-shared-gap",
+      "conclusion": "结论排除任何一对能严格夹住两个偏移的相邻素数。否证完整目标所需的见证同时满足两段的全部条件。",
+      "definitions": "共同间隔使用严格有序链 p<n₁<n₂<q，Lean 用两端严格不等式并从段长及不重叠条件得到中间严格不等式。",
+      "dependencies": "第 7 行给出 n₁<n₂ 所需的长度和不重叠条件，第 10 行对素数端点补上相邻性。",
+      "hypotheses": "p 和 q 各自必须是素数。两段满足原有长度、先后位置和素因子集合相同条件。端点与偏移 n₁、n₂ 比较。",
+      "nonvacuity": "仅就位置关系而言，连续素数 7、11 严格夹住一些整数。原刊 Tijdeman 例另行展示素因子相等假设可实现。",
+      "quantifiers": "先对符合条件的两段作全称量化，再否定存在一对自然数 p、q 作为这两个偏移共同的素数端点。",
+      "scope_and_credit": "此结论定位到 Paul Erdős 的印刷第 29 页式（10）之后段落末句，紧邻的两倍下界与有限性分别是独立问法。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p、q 不受内部无素数条件排除。若 n₁≤2，长度和不重叠条件让闭区间 [n₁,n₂] 包含素数 2。",
+      "clause": "consecutive-primes",
+      "conclusion": "当两偏移均大于二时，若闭区间 [n₁,n₂] 无素数，取 n₁ 前最大素数和 n₂ 后最小素数即可得到共同间隔。",
+      "definitions": "Lean 第 9 行要求两端为素数，第 10 行要求开区间内无素数，两条合起来就是题面所用的相邻素数。",
+      "dependencies": "与闭区间有素数的说法对照时，使用素数 2、前方有限集合的最大元和素数无穷性。冻结声明直接用 Nat.Prime。",
+      "hypotheses": "由 p<n₁、n₁+k₁≤n₂、k₁≥3 和 n₂<q 得到 p<q，因此相邻性使用按大小排列的两个端点。",
+      "nonvacuity": "AlphaProof 例的两偏移为 0、13，去除因子 1 可改取 1、13。两种情形各有素数 2 严格分隔。",
+      "quantifiers": "对每个自然数 r，若 r 严格位于 p、q 之间，就断言 r 不是素数，完整排除端点之间的一切素数。",
+      "scope_and_credit": "冻结的 Formal Conjectures 第 70–79 行使用闭区间有素数并加入长度顺序。该变体以 sorry 结束，已保存为背景引文。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "899bf7bef8e180dad825f39f6d2aaab9da6d7fe81f1b4ef38949def886287bd7",
+  "repository": "lean4human/L4H-20261214-214518-B2AE-MatchingPrimeDivisorSetsExcludeASharedPrimeGap",
+  "reviewer_operation": "site-review-0-BT1HcKlBwHqLahTrphbnoOqoNgIXRhBaCWRtVfg9c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "印刷第 29 页式（10）及其引入语定义两段乘积，规定 min(k₁,k₂)≥3 且 n₂≥n₁+k₁。同一段末句问，若 n₁、n₂ 严格位于同一对相邻素数之间，两个乘积可否有相同的素因子。题面与 Lean 对每组允许的偏移和长度，在两集合相等的条件下否定存在这对端点。任一原问的反例都可用这两个偏移、两个长度和一对相邻端点否证冻结目标，冻结目标的反例也逐项还原原问的反例。共同间隔自身蕴含两个偏移为正，两段不重叠和长度下界蕴含 n₁<n₂。原文同段的有限性和两倍下界没有进入该目标。",
+  "source_digest": "a58abb762961002618f1934e0d5bb00cdbce6b958caecab27c5ce053f62df4c0",
+  "target_id": "proposition"
+}
