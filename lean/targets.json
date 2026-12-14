@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-214518-B2AE-MatchingPrimeDivisorSetsExcludeASharedPrimeGap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "aeb3f926d840d91e14527d147fc03c15f0e57182526dc9ce500c8b121eb8e27d",
+      "source": {
+        "revision": "629cb348ba7b621b9cac7bbbe1ed2bf03cd85062",
+        "path": "README.md",
+        "sha256": "5d2a9e495dd73e2ad5f24c5c48b4158c342fbeffd4baa0c5c335fe15c46db48d",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 29, end of the paragraph following equation (10), on two offsets between consecutive primes.",
+        "prior_credit": "Erdős raised this possibility in the paragraph following equation 10. Formal Conjectures uses existence of a prime in the closed interval between the offsets and imposes the ordered-length restriction of the index."
+      },
+      "reading": {
+        "en": {
+          "statement": "For a nonnegative integer $n$ and a positive integer $k$, let\n$$\nP(n,k)=\\prod_{j=1}^{k}(n+j),\\qquad S(n,k)=\\{p:p\\text{ is prime and }p\\mid P(n,k)\\}.\n$$\n\nSuppose that $S(n_1,k_1)=S(n_2,k_2)$. Must the following configuration be impossible for consecutive primes $p<q$?\n$$\np<n_1<n_2<q.\n$$",
+          "title": "Can offsets with matching prime divisors lie in the same prime gap?",
+          "value": "The proposition tests whether the location of the two offsets between successive primes prevents the products from having the same prime divisors."
+        },
+        "zh": {
+          "statement": "对非负整数 $n$ 和正整数 $k$，令\n$$\nP(n,k)=\\prod_{j=1}^{k}(n+j),\\qquad S(n,k)=\\{p:p\\text{ 为素数，且 }p\\mid P(n,k)\\}.\n$$\n\n设 $S(n_1,k_1)=S(n_2,k_2)$。对相邻素数 $p<q$，以下情形是否必不可能？\n$$\np<n_1<n_2<q.\n$$",
+          "title": "素因子集相同的两段能否在同一素数间隔内取起点",
+          "value": "这个命题检验相邻素数之间的局部位置是否足以排除两个互不相交的连续整数乘积拥有同一素因子集。"
+        }
+      }
+    }
+  }
 }
