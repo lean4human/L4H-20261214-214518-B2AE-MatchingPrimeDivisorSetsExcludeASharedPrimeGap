@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "P(n,k)=\\prod_{j=1}^{k}(n+j),\\qquad S(n,k)=\\{p:p\\text{ is prime and }p\\mid P(n,k)\\}.",
+      "id": "product-support",
+      "lean_fragment": "let support : ℕ → ℕ → Finset ℕ := fun n k =>\n  ((Finset.Icc 1 k).prod (fun i => n + i)).primeFactors",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both offsets $n_1,n_2$ are positive integers. The lengths satisfy $k_1,k_2\\ge 3$ and $n_2\\ge n_1+k_1$. The first term of block $i$ is $n_i+1$.",
+      "id": "offset-length-separation",
+      "lean_fragment": "∀ (n₁ k₁ n₂ k₂ : ℕ),\n  0 < n₁ → 0 < n₂ → 3 ≤ k₁ → 3 ≤ k₂ → n₁ + k₁ ≤ n₂ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose that $S(n_1,k_1)=S(n_2,k_2)$.",
+      "id": "equal-prime-support",
+      "lean_fragment": "support n₁ k₁ = support n₂ k₂ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must the following configuration be impossible for consecutive primes $p<q$?\n$$\np<n_1<n_2<q.\n$$",
+      "id": "strict-shared-gap",
+      "lean_fragment": "¬ ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p < n₁ ∧ n₂ < q ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The primes $p,q$ are consecutive when no prime lies strictly between them.",
+      "id": "consecutive-primes",
+      "lean_fragment": "(∀ r : ℕ, p < r → r < q → ¬ r.Prime)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-166f158aacca07b01b99b7ad06b05e14491117bd",
+  "reading": {
+    "en": {
+      "contribution": "The formal target expresses the two products through their sets of prime divisors and records the strict gap endpoints and the original independent lower bounds on the block lengths.",
+      "credit": "Paul Erdős posed the question on printed page 29 of his paper in the Proceedings of the Fifth Manitoba Conference on Numerical Mathematics, published in 1976.",
+      "motivation": "Erdős asked whether two ordered disjoint blocks of consecutive integers can share every prime divisor when both offsets lie inside one gap between successive primes.",
+      "statement": "For a nonnegative integer $n$ and a positive integer $k$, let\n$$\nP(n,k)=\\prod_{j=1}^{k}(n+j),\\qquad S(n,k)=\\{p:p\\text{ is prime and }p\\mid P(n,k)\\}.\n$$\n\nSuppose that $S(n_1,k_1)=S(n_2,k_2)$. Must the following configuration be impossible for consecutive primes $p<q$?\n$$\np<n_1<n_2<q.\n$$",
+      "title": "Can offsets with matching prime divisors lie in the same prime gap?"
+    },
+    "zh": {
+      "contribution": "形式化用有限集合记录乘积的素因子，保留偏移的严格端点、两段互不相交的条件，以及原刊分别对两段长度给出的下界。",
+      "credit": "Paul Erdős 在《连续整数的数论性质及相关问题的若干问题与结果》印刷第 29 页提出此问。论文收录于 1976 年出版的第五届曼尼托巴数值数学会议论文集。",
+      "motivation": "Erdős 询问两个互不相交的连续整数段是否能在同一对相邻素数之间取偏移，同时让两个乘积具有相同的素因子集合。",
+      "statement": "对非负整数 $n$ 和正整数 $k$，令\n$$\nP(n,k)=\\prod_{j=1}^{k}(n+j),\\qquad S(n,k)=\\{p:p\\text{ 为素数，且 }p\\mid P(n,k)\\}.\n$$\n\n设 $S(n_1,k_1)=S(n_2,k_2)$。对相邻素数 $p<q$，以下情形是否必不可能？\n$$\np<n_1<n_2<q.\n$$",
+      "title": "素因子集相同的两段能否在同一素数间隔内取起点"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-214518-B2AE-MatchingPrimeDivisorSetsExcludeASharedPrimeGap",
+  "review_scope": {
+    "boundary_cases": "允许长度取三及 n₂=n₁+k₁。两个素数端点严格排除。素因子按成员资格比较，重复次数不参与。",
+    "correspondence": {
+      "conclusion": "排除存在素数 p、q，使 p<n₁<n₂<q 且两素数之间无别的素数。",
+      "correspondence": "冻结稿第 5–13、21 行及第 39–51 行与 Target.lean 第 3–11 行逐项对应。严格端点和隐含的 n₁<n₂ 确定同一间隔。",
+      "definitions": "每段从 nᵢ+1 连乘到 nᵢ+kᵢ。以集合记录所有整除该乘积的素数。相邻素数之间严格无其他素数。",
+      "hypotheses": "两偏移为正，两长度均至少为三，n₂≥n₁+k₁，两乘积素因子集相等。两段长度各自取值。",
+      "reviewer": "site-review-0-BT1HcKlBwHqLahTrphbnoOqoNgIXRhBaCWRtVfg9c",
+      "scope": "本次评审核查同一素数间隔子问的来源、命题等价、双语公式、冻结坐标及已保存元数据。形式目标采用静态核读，Lean elaboration、证明状态与准入 CI 留在正式验收。",
+      "source_statement": "Paul Erdős，印刷第 29 页（PDF 第 5 页），式（10）、其前一句的长度下界及后续段落末句。"
+    },
+    "dependencies": "用冻结稿与目标文件、原刊影像和固定索引，并用指定 KaTeX 0.19.1 核对公式。Lean 文本依赖 Mathlib 的自然数素性、素因子集和有限区间乘积。",
+    "domains": "Lean 数据类型为自然数，两个长度至少为三。题面定义可写非负偏移，实际共享间隔中的偏移均大于二。",
+    "nonvacuity": "原刊例以 (18,4,53,4) 实现两个素因子集合相等，且有素数 19 分隔两个偏移，展示前提可取到。",
+    "preparer": "site-publication-166f158aacca07b01b99b7ad06b05e14491117bd",
+    "reviewer": "site-review-0-BT1HcKlBwHqLahTrphbnoOqoNgIXRhBaCWRtVfg9c",
+    "source_sha256": "a58abb762961002618f1934e0d5bb00cdbce6b958caecab27c5ce053f62df4c0",
+    "target_digest": "aeb3f926d840d91e14527d147fc03c15f0e57182526dc9ce500c8b121eb8e27d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed p. 29, end of the paragraph following equation (10), on two offsets between consecutive primes.",
+    "path": "README.md",
+    "prior_credit": "Erdős raised this possibility in the paragraph following equation 10. Formal Conjectures uses existence of a prime in the closed interval between the offsets and imposes the ordered-length restriction of the index.",
+    "revision": "166f158aacca07b01b99b7ad06b05e14491117bd",
+    "sha256": "a58abb762961002618f1934e0d5bb00cdbce6b958caecab27c5ce053f62df4c0"
+  },
+  "source_digest": "a58abb762961002618f1934e0d5bb00cdbce6b958caecab27c5ce053f62df4c0",
+  "sources": {
+    "README.md": {
+      "sha256": "a58abb762961002618f1934e0d5bb00cdbce6b958caecab27c5ce053f62df4c0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet support : ℕ → ℕ → Finset ℕ := fun n k =>\n  ((Finset.Icc 1 k).prod (fun i => n + i)).primeFactors\n∀ (n₁ k₁ n₂ k₂ : ℕ),\n  0 < n₁ → 0 < n₂ → 3 ≤ k₁ → 3 ≤ k₂ → n₁ + k₁ ≤ n₂ →\n  support n₁ k₁ = support n₂ k₂ →\n    ¬ ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p < n₁ ∧ n₂ < q ∧\n      (∀ r : ℕ, p < r → r < q → ¬ r.Prime)\n)\n",
+    "state": "preparing",
+    "target_digest": "aeb3f926d840d91e14527d147fc03c15f0e57182526dc9ce500c8b121eb8e27d"
+  },
+  "target_id": "proposition"
+}

@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "aeb3f926d840d91e14527d147fc03c15f0e57182526dc9ce500c8b121eb8e27d",
-      "source": {
-        "revision": "166f158aacca07b01b99b7ad06b05e14491117bd",
-        "path": "README.md",
-        "sha256": "a58abb762961002618f1934e0d5bb00cdbce6b958caecab27c5ce053f62df4c0",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Printed p. 29, end of the paragraph following equation (10), on two offsets between consecutive primes.",
-        "prior_credit": "Erdős raised this possibility in the paragraph following equation 10. Formal Conjectures uses existence of a prime in the closed interval between the offsets and imposes the ordered-length restriction of the index."
-      },
       "reading": {
         "en": {
           "statement": "For a nonnegative integer $n$ and a positive integer $k$, let\n$$\nP(n,k)=\\prod_{j=1}^{k}(n+j),\\qquad S(n,k)=\\{p:p\\text{ is prime and }p\\mid P(n,k)\\}.\n$$\n\nSuppose that $S(n_1,k_1)=S(n_2,k_2)$. Must the following configuration be impossible for consecutive primes $p<q$?\n$$\np<n_1<n_2<q.\n$$",
@@ -35,7 +23,43 @@
           "title": "素因子集相同的两段能否在同一素数间隔内取起点",
           "value": "这个命题检验相邻素数之间的局部位置是否足以排除两个互不相交的连续整数乘积拥有同一素因子集。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "允许长度取三及 n₂=n₁+k₁。两个素数端点严格排除。素因子按成员资格比较，重复次数不参与。",
+        "correspondence": {
+          "conclusion": "排除存在素数 p、q，使 p<n₁<n₂<q 且两素数之间无别的素数。",
+          "correspondence": "冻结稿第 5–13、21 行及第 39–51 行与 Target.lean 第 3–11 行逐项对应。严格端点和隐含的 n₁<n₂ 确定同一间隔。",
+          "definitions": "每段从 nᵢ+1 连乘到 nᵢ+kᵢ。以集合记录所有整除该乘积的素数。相邻素数之间严格无其他素数。",
+          "hypotheses": "两偏移为正，两长度均至少为三，n₂≥n₁+k₁，两乘积素因子集相等。两段长度各自取值。",
+          "reviewer": "site-review-0-BT1HcKlBwHqLahTrphbnoOqoNgIXRhBaCWRtVfg9c",
+          "scope": "本次评审核查同一素数间隔子问的来源、命题等价、双语公式、冻结坐标及已保存元数据。形式目标采用静态核读，Lean elaboration、证明状态与准入 CI 留在正式验收。",
+          "source_statement": "Paul Erdős，印刷第 29 页（PDF 第 5 页），式（10）、其前一句的长度下界及后续段落末句。"
+        },
+        "dependencies": "用冻结稿与目标文件、原刊影像和固定索引，并用指定 KaTeX 0.19.1 核对公式。Lean 文本依赖 Mathlib 的自然数素性、素因子集和有限区间乘积。",
+        "domains": "Lean 数据类型为自然数，两个长度至少为三。题面定义可写非负偏移，实际共享间隔中的偏移均大于二。",
+        "evidence": {
+          "audit_sha256": "258cd4c4343c584cc92bfa47219e39016214fa961f66eac5a271f531495543e7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "899bf7bef8e180dad825f39f6d2aaab9da6d7fe81f1b4ef38949def886287bd7"
+        },
+        "nonvacuity": "原刊例以 (18,4,53,4) 实现两个素因子集合相等，且有素数 19 分隔两个偏移，展示前提可取到。",
+        "preparer": "site-publication-166f158aacca07b01b99b7ad06b05e14491117bd",
+        "reviewer": "site-review-0-BT1HcKlBwHqLahTrphbnoOqoNgIXRhBaCWRtVfg9c",
+        "source_sha256": "a58abb762961002618f1934e0d5bb00cdbce6b958caecab27c5ce053f62df4c0",
+        "target_digest": "aeb3f926d840d91e14527d147fc03c15f0e57182526dc9ce500c8b121eb8e27d"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 29, end of the paragraph following equation (10), on two offsets between consecutive primes.",
+        "path": "README.md",
+        "prior_credit": "Erdős raised this possibility in the paragraph following equation 10. Formal Conjectures uses existence of a prime in the closed interval between the offsets and imposes the ordered-length restriction of the index.",
+        "revision": "166f158aacca07b01b99b7ad06b05e14491117bd",
+        "sha256": "a58abb762961002618f1934e0d5bb00cdbce6b958caecab27c5ce053f62df4c0"
+      },
+      "state": "ready",
+      "target_digest": "aeb3f926d840d91e14527d147fc03c15f0e57182526dc9ce500c8b121eb8e27d"
     }
   }
 }
